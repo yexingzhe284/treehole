@@ -1,0 +1,13 @@
+{
+  "name": "treehole-v2",
+  "version": "1.0.0",
+  "description": "树洞 V2.0 - Node.js + SQLite 二次开发：点赞互动、学号子路由、IP 省份展示",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,239 @@
+/* ===== 全局基础 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-1: #2b1d4e;
+  --bg-2: #4a2f7a;
+  --bg-3: #7a4d9e;
+  --card: rgba(255, 255, 255, 0.94);
+  --text: #2d2438;
+  --muted: #8a7f99;
+  --accent: #ff8a5c;
+  --accent-2: #ffb37e;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(43, 29, 78, 0.25);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+  background-attachment: fixed;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 18px 48px;
+}
+
+/* ===== 头部 ===== */
+.hero {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  letter-spacing: 4px;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.hero .subtitle {
+  margin-top: 10px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ===== 卡片通用 ===== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+/* ===== 表单 ===== */
+.composer {
+  margin-bottom: 26px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1.5px solid #e4dcef;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: #faf7ff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 138, 92, 0.18);
+}
+
+.error-tip {
+  color: #e5484d;
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: #fdecec;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  box-shadow: 0 8px 20px rgba(255, 138, 92, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(255, 138, 92, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ===== 留言列表 ===== */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.loading,
+.empty-tip {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 30px 0;
+  font-size: 15px;
+}
+
+.msg-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.msg-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.nickname {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--bg-2);
+}
+
+.province {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: #f1ecf8;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.msg-time {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.msg-content {
+  font-size: 15.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg-foot {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.like-btn {
+  border: 1.5px solid #f3d9cf;
+  background: #fff7f3;
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.like-btn:hover {
+  background: #ffeede;
+}
+
+.like-btn.liked {
+  transform: scale(1.1);
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  margin-top: 36px;
+  text-align: center;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 26px; }
+  .page { padding: 22px 12px 36px; }
+  .msg-card { padding: 16px; }
+}
